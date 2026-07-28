@@ -139,33 +139,3 @@ function partition(arr, low, high) {
 
 
 
-
-function bubble(arr,low = 0, high = arr.length-1){
-    if(low < high){
-        let pivotI = bub(arr,low,high)
-
-        bubble(arr, low , pivotI-1)
-        bubble(arr,pivotI + 1, high)
-    }
-    return arr
-}
-
-function bub(arr, low, high){
-    let piv = arr[high]
-    let i = low - 1
-    
-    for(let j = low; j<high; j++){
-        if(arr[j] < piv){
-            i++
-            [arr[i], arr[j]] = [arr[j], arr[i]]
-        }
-    }
-
-    [arr[i+1], arr[high]] = [arr[high], arr[i+1]]
-    return i+1
-}
-
-
-console.log(bubble(arr))
-
-
