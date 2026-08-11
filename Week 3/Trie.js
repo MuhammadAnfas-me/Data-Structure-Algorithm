@@ -65,34 +65,34 @@ class Trie {
     }
   }
 
-  delet (word) {
+  delet(word) {
     this._delete(this.root, word, 0)
   }
 
-  _delete (node, word, index) {
-    // Base case
-    if (index === word.length) {
-      node.isEnd = false
-      return
-    }
+    _delete(node, word, index){
+        if(!node) return false 
 
-    const char = word[index]
+        if(index === word.length){
+            if(!node.isEnd) return false
 
-    if (!node.childrens[char]) {
-      return // Word doesn't exist
-    }
+            node.isEnd = false
 
-    this._delete(node.childrens[char], word, index + 1)
-  }
+            return Object.keys(node.childrens).length === 0
+        }
 
-  _collectWords(node, prefix, result){
-    if(node.isEnd){
-      result.push(prefix)
+        let char  = word[index]
+        let child = node.childrens[char]
+
+        if(!child) return
+
+        let shouldDeleteChild = this._delete(child, word, index+1)
+
+        if(shouldDeleteChild){
+            delete node.childrens[char]
+        }
+
+        return Object.keys(node.childrens).length === 0 && !node.isEnd
     }
-    for(const char in node.childrens){
-      this._collectWords(node.childrens[char], prefix + char, result)
-    }
-  }
 
   autoComplete(prefix){
     let current = this.root
@@ -116,6 +116,6 @@ trie.insert('cat')
 trie.insert('car')
 trie.insert('dog')
 
-// trie.delet('car')
-
-console.log(trie.autoComplete("ca"))
+trie.delet('car')
+trie.printWords()
+// console.log(trie.autoComplete("ca"))
